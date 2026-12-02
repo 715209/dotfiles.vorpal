@@ -353,6 +353,14 @@ digest = "e67077219f4e56cc6cc56958104a9271871ef65ef7985081aced1fd5024f9f47"
 platform = "x86_64-linux"
 
 [[sources]]
+name = "ncurses-rpath"
+path = "https://sdk.vorpal.build/source/ncurses-6.5-20250809.tar.gz"
+includes = []
+excludes = []
+digest = "e67077219f4e56cc6cc56958104a9271871ef65ef7985081aced1fd5024f9f47"
+platform = "x86_64-linux"
+
+[[sources]]
 name = "neovim"
 path = "https://github.com/neovim/neovim/releases/download/v0.12.3/nvim-linux-x86_64.tar.gz"
 includes = []

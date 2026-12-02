@@ -16,7 +16,7 @@ impl Ncurses {
     }
 
     pub async fn build(self, context: &mut ConfigContext) -> Result<String> {
-        let name = "ncurses";
+        let name = "ncurses-rpath";
         let version = "6.5-20250809";
 
         let source_path = format!("https://sdk.vorpal.build/source/ncurses-{version}.tar.gz");
@@ -24,7 +24,7 @@ impl Ncurses {
 
         let step_script = formatdoc! {"
             mkdir -pv \"$VORPAL_OUTPUT\"
-            pushd ./source/{name}/{name}-{version}
+            pushd ./source/{name}/ncurses-{version}
             export LDFLAGS=\"-Wl,-rpath,$VORPAL_OUTPUT/lib\"
             ./configure \
                 --enable-pc-files \
