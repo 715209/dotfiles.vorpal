@@ -1,12 +1,15 @@
-use crate::artifact::{btop::Btop, htop::Htop, less::Less};
+use crate::artifact::{btop::Btop, htop::Htop, less::Less, ncurses::Ncurses};
 use anyhow::Result;
 use vorpal_artifacts::artifact::{
-    direnv::Direnv, kubectl::Kubectl, lua_language_server::LuaLanguageServer, ncurses::Ncurses,
-    ripgrep::Ripgrep, tmux::Tmux,
+    direnv::Direnv, kubectl::Kubectl, lua_language_server::LuaLanguageServer, ripgrep::Ripgrep,
+    tmux::Tmux,
 };
 use vorpal_sdk::{
     api::artifact::ArtifactSystem::{Aarch64Linux, X8664Linux},
-    artifact::{get_env_key, rust_analyzer::RustAnalyzer},
+    artifact::{
+        get_env_key,
+        rust_toolchain::{self, RustToolchain},
+    },
     context::ConfigContext,
 };
 
@@ -29,7 +32,12 @@ pub async fn build(context: &mut ConfigContext) -> Result<(Vec<String>, Vec<(Str
     let direnv = Direnv::new().build(context).await?;
     let kubectl = Kubectl::new().build(context).await?;
     let lua_language_server = LuaLanguageServer::new().build(context).await?;
-    let rust_analyzer = RustAnalyzer::new().build(context).await?;
+    let rust_toolchain = RustToolchain::new().build(context).await?;
+    let toolchain_name = format!(
+        "{}-{}",
+        rust_toolchain::version(),
+        rust_toolchain::target(context.get_system())?
+    );
     let htop = Htop::new().build(context, &ncurses).await?;
     let less = Less::new().build(context, &ncurses).await?;
 
@@ -39,7 +47,7 @@ pub async fn build(context: &mut ConfigContext) -> Result<(Vec<String>, Vec<(Str
         direnv.clone(),
         kubectl.clone(),
         lua_language_server.clone(),
-        rust_analyzer.clone(),
+        rust_toolchain.clone(),
         htop.clone(),
         less.clone(),
     ];
@@ -55,12 +63,13 @@ pub async fn build(context: &mut ConfigContext) -> Result<(Vec<String>, Vec<(Str
         "lua-language-server",
         "lua-language-server",
     );
-    add_command(
-        &mut symlinks,
-        &rust_analyzer,
-        "rust-analyzer",
-        "rust-analyzer",
-    );
+    symlinks.push((
+        format!(
+            "{}/toolchains/{toolchain_name}/bin/rust-analyzer",
+            get_env_key(&rust_toolchain)
+        ),
+        "${HOME}/.vorpal/bin/rust-analyzer".to_string(),
+    ));
     add_command(&mut symlinks, &htop, "htop", "htop");
     add_command(&mut symlinks, &less, "less", "less");
 
