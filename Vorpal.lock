@@ -1,0 +1,49 @@
+lockfile = 1
+
+[[sources]]
+name = "bash"
+path = "https://sdk.vorpal.build/source/bash-5.3.tar.gz"
+includes = []
+excludes = []
+digest = "8e8da18fe5560d744bd6ca32d4128badb699394567b6b7ae18b8a734268655a4"
+platform = "x86_64-linux"
+
+[[sources]]
+name = "binutils"
+path = "https://sdk.vorpal.build/source/binutils-2.45.tar.gz"
+includes = []
+excludes = []
+digest = "ef4e00c3b96def973211d311ea2874d15f2bbcdce670053759bf09584db2d545"
+platform = "x86_64-linux"
+
+[[sources]]
+name = "bison"
+path = "https://sdk.vorpal.build/source/bison-3.8.2.tar.gz"
+includes = []
+excludes = []
+digest = "cb18c2c8562fc01bf3ae17ffe9cf8274e3dd49d39f89397c1a8bac7ee14ce85f"
+platform = "x86_64-linux"
+
+[[sources]]
+name = "coreutils"
+path = "https://sdk.vorpal.build/source/coreutils-9.7.tar.gz"
+includes = []
+excludes = []
+digest = "a7abdad032ae6c318dbb4c9b444d9031ab34d1308700005c4bd5eb5156cad523"
+platform = "x86_64-linux"
+
+[[sources]]
+name = "curl"
+path = "https://sdk.vorpal.build/source/curl-8.15.0.tar.xz"
+includes = []
+excludes = []
+digest = "565e83672abb0ba470bbfcb07f49877b54abc68a51c4dd7831c61129fed9e244"
+platform = "x86_64-linux"
+
+[[sources]]
+name = "curl-cacert"
+path = "https://sdk.vorpal.build/source/cacert-1776122862.pem"
+includes = []
+excludes = []
+digest = "2f4bfe5eb47cf2325d70469a0488a20d0b451d622c5b4bbf02935c5661d9de36"
+platform = "x86_64-linux"

@@ -1,0 +1,9 @@
+pub mod btop;
+pub mod discord;
+pub mod firefox;
+pub mod htop;
+pub mod less;
+pub mod nvim_lspconfig;
+pub mod nvim_treesitter;
+pub mod pinentry;
+pub mod vscode;

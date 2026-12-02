@@ -1,0 +1,74 @@
+use crate::artifact::{btop::Btop, htop::Htop, less::Less};
+use anyhow::Result;
+use vorpal_artifacts::artifact::{
+    direnv::Direnv, kubectl::Kubectl, lua_language_server::LuaLanguageServer, ncurses::Ncurses,
+    ripgrep::Ripgrep, tmux::Tmux,
+};
+use vorpal_sdk::{
+    api::artifact::ArtifactSystem::{Aarch64Linux, X8664Linux},
+    artifact::{get_env_key, rust_analyzer::RustAnalyzer},
+    context::ConfigContext,
+};
+
+fn add_command(
+    symlinks: &mut Vec<(String, String)>,
+    digest: &str,
+    artifact_binary: &str,
+    command: &str,
+) {
+    symlinks.push((
+        format!("{}/bin/{artifact_binary}", get_env_key(digest)),
+        format!("${{HOME}}/.vorpal/bin/{command}"),
+    ));
+}
+
+pub async fn build(context: &mut ConfigContext) -> Result<(Vec<String>, Vec<(String, String)>)> {
+    let ncurses = Ncurses::new().build(context).await?;
+    let tmux = Tmux::new().with_ncurses(&ncurses).build(context).await?;
+    let ripgrep = Ripgrep::new().build(context).await?;
+    let direnv = Direnv::new().build(context).await?;
+    let kubectl = Kubectl::new().build(context).await?;
+    let lua_language_server = LuaLanguageServer::new().build(context).await?;
+    let rust_analyzer = RustAnalyzer::new().build(context).await?;
+    let htop = Htop::new().build(context, &ncurses).await?;
+    let less = Less::new().build(context, &ncurses).await?;
+
+    let mut artifacts = vec![
+        tmux.clone(),
+        ripgrep.clone(),
+        direnv.clone(),
+        kubectl.clone(),
+        lua_language_server.clone(),
+        rust_analyzer.clone(),
+        htop.clone(),
+        less.clone(),
+    ];
+    let mut symlinks = Vec::new();
+
+    add_command(&mut symlinks, &tmux, "tmux", "tmux");
+    add_command(&mut symlinks, &ripgrep, "rg", "rg");
+    add_command(&mut symlinks, &direnv, "direnv", "direnv");
+    add_command(&mut symlinks, &kubectl, "kubectl", "kubectl");
+    add_command(
+        &mut symlinks,
+        &lua_language_server,
+        "lua-language-server",
+        "lua-language-server",
+    );
+    add_command(
+        &mut symlinks,
+        &rust_analyzer,
+        "rust-analyzer",
+        "rust-analyzer",
+    );
+    add_command(&mut symlinks, &htop, "htop", "htop");
+    add_command(&mut symlinks, &less, "less", "less");
+
+    if matches!(context.get_system(), Aarch64Linux | X8664Linux) {
+        let btop = Btop::new().build(context).await?;
+        add_command(&mut symlinks, &btop, "btop", "btop");
+        artifacts.push(btop);
+    }
+
+    Ok((artifacts, symlinks))
+}
