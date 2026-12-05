@@ -1,4 +1,5 @@
 pub mod artifact;
+pub mod desktop;
 pub mod file;
 pub mod user;
 
@@ -8,6 +9,8 @@ use vorpal_sdk::api::artifact::{
 };
 
 pub const SYSTEMS: [ArtifactSystem; 4] = [Aarch64Darwin, Aarch64Linux, X8664Darwin, X8664Linux];
+
+pub const LINUX_SYSTEMS: [ArtifactSystem; 2] = [Aarch64Linux, X8664Linux];
 
 pub fn get_output_path(namespace: &str, digest: &str) -> String {
     format!("/var/lib/vorpal/store/artifact/output/{namespace}/{digest}")

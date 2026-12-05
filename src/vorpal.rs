@@ -1,5 +1,5 @@
 use anyhow::Result;
-use dotfiles::{user::UserEnvironment, SYSTEMS};
+use dotfiles::{desktop::DesktopEnvironment, user::UserEnvironment, LINUX_SYSTEMS, SYSTEMS};
 use vorpal_sdk::{artifact::language::rust::RustDevelopmentEnvironment, context::get_context};
 
 #[tokio::main]
@@ -11,6 +11,10 @@ async fn main() -> Result<()> {
         .await?;
 
     UserEnvironment::new("user", SYSTEMS.to_vec())
+        .build(&mut context)
+        .await?;
+
+    DesktopEnvironment::new("desktop", LINUX_SYSTEMS.to_vec())
         .build(&mut context)
         .await?;
 
