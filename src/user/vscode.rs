@@ -1,5 +1,6 @@
-use crate::{artifact::vscode::Vscode as VscodeArtifact, user::gui_app};
+use crate::user::gui_app;
 use anyhow::Result;
+use vorpal_artifacts::artifact::vscode::Vscode as VscodeArtifact;
 use vorpal_sdk::{
     api::artifact::ArtifactSystem::{Aarch64Linux, X8664Linux},
     context::ConfigContext,

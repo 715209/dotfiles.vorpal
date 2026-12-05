@@ -1,8 +1,8 @@
-use crate::artifact::{btop::Btop, htop::Htop, less::Less, ncurses::Ncurses};
+use crate::artifact::ncurses::Ncurses;
 use anyhow::Result;
 use vorpal_artifacts::artifact::{
-    direnv::Direnv, kubectl::Kubectl, lua_language_server::LuaLanguageServer, ripgrep::Ripgrep,
-    tmux::Tmux,
+    btop::Btop, direnv::Direnv, htop::Htop, kubectl::Kubectl, less::Less,
+    lua_language_server::LuaLanguageServer, ripgrep::Ripgrep, tmux::Tmux,
 };
 use vorpal_sdk::{
     api::artifact::ArtifactSystem::{Aarch64Linux, X8664Linux},
@@ -38,8 +38,8 @@ pub async fn build(context: &mut ConfigContext) -> Result<(Vec<String>, Vec<(Str
         rust_toolchain::version(),
         rust_toolchain::target(context.get_system())?
     );
-    let htop = Htop::new().build(context, &ncurses).await?;
-    let less = Less::new().build(context, &ncurses).await?;
+    let htop = Htop::new().with_ncurses(&ncurses).build(context).await?;
+    let less = Less::new().with_ncurses(&ncurses).build(context).await?;
 
     let mut artifacts = vec![
         tmux.clone(),

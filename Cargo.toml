@@ -11,5 +11,5 @@ path = "src/vorpal.rs"
 anyhow = "1"
 indoc = "2"
 tokio = { features = ["rt-multi-thread"], version = "1" }
-vorpal-artifacts = { git = "https://github.com/715209/artifacts.vorpal.git", rev = "386979c76c932e5595f8f875a046e6eddd71b699" }
+vorpal-artifacts = { git = "https://github.com/715209/artifacts.vorpal.git", branch = "main" }
 vorpal-sdk = "0.6.0"
