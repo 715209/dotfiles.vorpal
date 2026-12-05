@@ -9,7 +9,19 @@ pub async fn build(
     let config = FileCreate::new(
         "fish-vorpal-conf",
         systems,
-        "if test -f $HOME/.vorpal/bin/vorpal-activate-shell\n    set -l vorpal_path (bash -c 'source \"$HOME/.vorpal/bin/vorpal-activate-shell\" >/dev/null 2>&1; printf %s \"$PATH\"')\n    set -gx PATH (string split : -- $vorpal_path)\nend\nset -gx EDITOR nvim\nif isatty\n    set -gx GPG_TTY (tty)\nend\n",
+        r#"if test -f $HOME/.vorpal/bin/vorpal-activate-shell
+    for line in (bash -c 'comm -13 <(env | sort) <(source "$HOME/.vorpal/bin/vorpal-activate-shell" >/dev/null 2>&1; env | sort)' 2>/dev/null)
+        set -l kv (string split -m1 = -- $line)
+        if test (count $kv) -eq 2; and test "$kv[1]" != _
+            set -gx $kv[1] $kv[2]
+        end
+    end
+end
+set -gx EDITOR nvim
+if isatty
+    set -gx GPG_TTY (tty)
+end
+"#,
     )
     .build(context)
     .await?;
